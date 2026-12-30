@@ -1,20 +1,23 @@
-﻿---
+---
 title: Software Projects
-description: Open-source C++20, Qt 6, and CMake desktop applications and templates by mjselan.
+description: Open-source desktop applications and developer templates by mjselan.
 ---
 
 # mjselan
 
-## Projects
+I am an experienced IT professional.
+This page lists my open-source desktop applications and developer templates.
+My main interest is practical software that helps customers get real value from new AI tools.
 
-This page lists open-source projects by **mjselan**.
-Three projects are native desktop applications built with C++20, Qt 6 Widgets, and CMake.
-One project is a reusable Qt 6 template for new applications.
-All projects target Windows, macOS, and Linux.
+All projects use the **GPL-3.0** license and target Windows, macOS, and Linux.
 
 ---
 
-## 1. Google AI Studio Viewer
+## Desktop Applications
+
+### 1. Google AI Studio Viewer
+
+![Google AI Studio Viewer](https://raw.githubusercontent.com/mjselan/Google-AI-Studio-Viewer/master/Screenshot.png)
 
 A native desktop application that shows and searches Google AI Studio conversations.
 
@@ -24,10 +27,11 @@ This application connects to Google Drive with read-only OAuth access.
 It copies conversations into a local SQLite database for fast offline search.
 
 - **Repository:** [mjselan/Google-AI-Studio-Viewer](https://github.com/mjselan/Google-AI-Studio-Viewer)
+- **License:** GPL-3.0
 - **Technology:** C++20, Qt 6 Widgets, SQLite, CMake, QtKeychain
 - **Platforms:** Windows, macOS, Linux
 
-### Key Features
+#### Key Features
 
 - **Three-pane layout:** View conversations on the left, prompts in the center, and Markdown responses on the right.
 - **Offline search:** Search titles, prompts, system instructions, and responses in the local SQLite database.
@@ -44,7 +48,9 @@ It copies conversations into a local SQLite database for fast offline search.
 
 ---
 
-## 2. MdEditor (Markdown Editor)
+### 2. MdEditor (Markdown Editor)
+
+![MdEditor](https://raw.githubusercontent.com/mjselan/MdEditor/main/Screenshot.png)
 
 A small offline Markdown editor with a split view and live preview.
 
@@ -58,7 +64,7 @@ It does not require an account, telemetry, or a network connection.
 - **Technology:** C++20, Qt 6 Widgets, CMake, Ninja, optional KF6Sonnet
 - **Platforms:** Windows, macOS, Linux
 
-### Key Features
+#### Key Features
 
 - **Live preview:** Limit preview updates to once every 250 ms. Typing stays fast on documents with more than 10,000 lines.
 - **Syntax highlighting:** Color headings, bold, italic, strikethrough, code, quotes, lists, and links. Update only changed text blocks.
@@ -78,7 +84,9 @@ It does not require an account, telemetry, or a network connection.
 
 ---
 
-## 3. CodeReviewBrowser
+### 3. CodeReviewBrowser
+
+![CodeReviewBrowser](https://raw.githubusercontent.com/mjselan/CodeReviewBrowser/main/docs/image.png)
 
 A fast native file browser and code editor for code review.
 
@@ -91,7 +99,7 @@ It also packs selected text files into one `codetree.txt` file for review.
 - **Technology:** C++20, Qt 6 Widgets, CMake, Ninja
 - **Platforms:** Windows, macOS, Linux
 
-### Key Features
+#### Key Features
 
 - **Three-pane layout:** View a folder tree, a file list, and a file preview in resizable panes.
 - **Folder navigation:** Use Back, Forward, Up, an editable path bar, recent folders, and drag-and-drop.
@@ -108,7 +116,12 @@ It also packs selected text files into one `codetree.txt` file for review.
 
 ---
 
-## 4. OpenCode-Qt
+## Templates
+
+Reusable starter repositories for new software projects.
+More templates for frameworks such as MFC and C# are planned.
+
+### OpenCode-Qt
 
 A reusable Qt 6 and C++20 project template for new cross-platform applications.
 
@@ -116,10 +129,11 @@ Copy this repository when you start a new Qt 6 desktop application.
 It includes build setup, packaging scripts, and OpenCode V2 configuration.
 
 - **Repository:** [mjselan/OpenCode-Qt](https://github.com/mjselan/OpenCode-Qt)
+- **License:** GPL-3.0
 - **Technology:** C++20, Qt 6, CMake, Python, GitHub Actions, OpenCode V2
 - **Target Platforms:** Windows, macOS, Linux
 
-### Key Features
+#### Key Features
 
 - **Starter files:** Includes minimal source and test files (`src/main.cpp` and `tests/test_app.cpp`) that you can replace.
 - **CMake setup:** Includes `CMakeLists.txt` and `CMakePresets.json` for debug and release builds.
