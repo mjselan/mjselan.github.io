@@ -1,0 +1,5 @@
+title: mjselan
+description: Open-source C++20, Qt 6, and CMake projects.
+url: https://mjselan.github.io
+plugins:
+  - jekyll-sitemap

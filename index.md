@@ -1,64 +1,143 @@
 ﻿---
-layout: default
-title: Software Projects | mjselan
-description: High-performance, cross-platform native desktop applications built with C++20 and Qt 6.
+title: Software Projects
+description: Open-source C++20, Qt 6, and CMake desktop applications and templates by mjselan.
 ---
 
-# Selected Projects
+# mjselan
 
-High-performance, offline-first native desktop software built with **C++20**, **Qt 6**, and **CMake**. Designed for Windows, macOS, and Linux with native OS integration, secure credential handling, and zero telemetry.
+## Projects
+
+This page lists open-source projects by **mjselan**.
+Three projects are native desktop applications built with C++20, Qt 6 Widgets, and CMake.
+One project is a reusable Qt 6 template for new applications.
+All projects target Windows, macOS, and Linux.
 
 ---
 
 ## 1. Google AI Studio Viewer
 
-> **A native desktop application for browsing, searching, and organizing Google AI Studio conversation histories.**
+A native desktop application that shows and searches Google AI Studio conversations.
 
-Google AI Studio stores chat prompts and session outputs as `.prompt` JSON files inside Google Drive. However, Drive does not index prompt JSON files for full-text search, and managing deep session trees in the web UI can be cumbersome. 
+Google AI Studio saves chats as JSON files in Google Drive.
+The web interface does not give fast full-text search across old chats.
+This application connects to Google Drive with read-only OAuth access.
+It copies conversations into a local SQLite database for fast offline search.
 
-**Google AI Studio Viewer** solves this by establishing a secure, read-only OAuth connection to Drive, synchronizing conversations into a fast local SQLite database, and providing an instant native three-pane browsing interface.
+- **Repository:** [mjselan/Google-AI-Studio-Viewer](https://github.com/mjselan/Google-AI-Studio-Viewer)
+- **Technology:** C++20, Qt 6 Widgets, SQLite, CMake, QtKeychain
+- **Platforms:** Windows, macOS, Linux
 
-* **GitHub Repository:** [mjselan/Google-AI-Studio-Viewer](https://github.com/mjselan/Google-AI-Studio-Viewer)
-* **Tech Stack:** `C++20` · `Qt 6 Widgets` · `SQLite` · `CMake` · `QtKeychain`
-* **Platforms:** Windows · macOS · Linux
+### Key Features
 
-### Key Capabilities
-* **Three-Pane Architecture:** Left sidebar for conversation discovery and sorting, center pane for turn-by-turn prompts, and right pane for markdown-rendered responses.
-* **Offline Full-Text Search:** Sub-millisecond SQLite full-text index across conversation titles, prompts, system instructions, and responses.
-* **Attachment Search & Parent Linking:** Resolves attachments stored in Drive directly back to their originating conversation.
-* **Model "Thoughts" Inspector:** Dedicated toggleable inspector for model chain-of-thought reasoning blocks with high-contrast styling.
-* **Secure Credential Storage:** RFC 7636 PKCE loopback handshake strictly requesting `drive.readonly`. Tokens are stored directly in native OS vaults (Windows Credential Manager, macOS Keychain, Linux Secret Service).
-* **Quota-Aware Background Sync:** Automatic synchronization featuring rate-limiting and exponential backoff with jitter to stay safely within Google Drive API quotas.
-* **Local LLM Backend:** Easily switch from Google AI Studio to any OpenAI-compatible local server (Ollama, LM Studio, llama.cpp) running on `localhost:8000`.
+- **Three-pane layout:** View conversations on the left, prompts in the center, and Markdown responses on the right.
+- **Offline search:** Search titles, prompts, system instructions, and responses in the local SQLite database.
+- **Attachment search:** Search text, code, and PDF files in Google Drive and open the parent conversation.
+- **Inline previews:** View uploaded code, text files, and images inside the prompt pane.
+- **Attachment toggle:** Collapse large code files or logs into a small badge to keep the view clear.
+- **Reasoning view:** Show or hide model thought blocks in Light and Dark themes.
+- **Background sync:** Update chats automatically with rate limits and retry delays. Press `F5` to sync manually.
+- **Read-only OAuth 2.0:** Request only the `drive.readonly` scope. Use RFC 7636 PKCE with SHA-256 and a loopback callback on `127.0.0.1`.
+- **Secure token storage:** Save access and refresh tokens in the operating system vault with QtKeychain.
+- **Local server option:** Connect to an OpenAI-compatible server on `http://localhost:8000`, such as Ollama, LM Studio, llama.cpp, or vLLM.
+
+**Note:** To connect to Google Drive, you must create an OAuth Desktop client in Google Cloud Console.
 
 ---
 
 ## 2. MdEditor (Markdown Editor)
 
-> **A lightweight, offline-first native Markdown editor with live preview, syntax highlighting, and math rendering.**
+A small offline Markdown editor with a split view and live preview.
 
-**MdEditor** provides a responsive, native writing experience for technical documents and notes. Written from the ground up in modern C++20 and Qt 6 Widgets, it avoids the heavy memory overhead of browser-wrapped editors while maintaining complete privacy with zero network calls, accounts, or telemetry.
+Type Markdown on the left and view the formatted result on the right.
+The application uses C++20 and Qt 6 Widgets.
+It does not require an account, telemetry, or a network connection.
 
-* **GitHub Repository:** [mjselan/MdEditor](https://github.com/mjselan/MdEditor)
-* **Releases & Installers:** [Download v1.0.x](https://github.com/mjselan/MdEditor/releases)
-* **Tech Stack:** `C++20` · `Qt 6 Widgets` · `CMake` · `Ninja` · `KF6Sonnet`
-* **Platforms:** Windows · macOS · Linux
+- **Repository:** [mjselan/MdEditor](https://github.com/mjselan/MdEditor)
+- **Releases:** [Download installers](https://github.com/mjselan/MdEditor/releases)
+- **License:** GPL-3.0-or-later
+- **Technology:** C++20, Qt 6 Widgets, CMake, Ninja, optional KF6Sonnet
+- **Platforms:** Windows, macOS, Linux
 
-### Key Capabilities
-* **Split View with Live Preview:** Throttled 250 ms live preview ensures smooth typing performance even on large documents exceeding 10,000 lines.
-* **Incremental Syntax Highlighter:** Block-state tracked highlighter for headings, lists, quotes, inline code, and fenced code blocks.
-* **GFM & Math Rendering:** Built-in CommonMark and GitHub Flavored Markdown support for tables and task lists, plus LaTeX math formulas (`$...$` and `$$...$$`) rendered to Unicode.
-* **System Theme Awareness:** Automatically tracks system dark and light modes, drawing high-DPI vector icons in code with adaptive palette accent colors.
-* **Crash Recovery & Autosave:** Silently captures recovery snapshots every 30 seconds to restore unsaved documents in case of unexpected termination.
-* **Smart Clipboard Image Pasting:** Pasting an image automatically writes a PNG to an `assets/` subfolder and inserts the relative Markdown link.
-* **Export & Packaging:** One-click export to PDF and HTML; pre-built native installers (Windows `.exe`, macOS `.dmg`, Linux `.run`) built with Qt Installer Framework.
+### Key Features
+
+- **Live preview:** Limit preview updates to once every 250 ms. Typing stays fast on documents with more than 10,000 lines.
+- **Syntax highlighting:** Color headings, bold, italic, strikethrough, code, quotes, lists, and links. Update only changed text blocks.
+- **Editing tools:** Use keyboard shortcuts, line numbers, automatic list continuation, and multi-line indent controls.
+- **Markdown and math:** Render CommonMark, GitHub Flavored Markdown tables, and task lists. Convert LaTeX math (`$...$` and `$$...$$`) to Unicode.
+- **Synchronized scroll:** Scroll the editor pane and the preview pane together.
+- **File support:** Use drag-and-drop, recent files, and native `.md` and `.markdown` file associations.
+- **Crash recovery:** Save a recovery snapshot every 30 seconds for changed files. Delete the snapshot when the application closes normally.
+- **Find and replace:** Press `Ctrl+F` or `Ctrl+H` to search and replace text with match counts and case options.
+- **Status bar:** Show live counts for words, characters, and lines.
+- **Theme support:** Follow the system Light or Dark theme. Change the theme manually in the View menu.
+- **Code-drawn icons:** Draw toolbar and brand icons in code with no external image files.
+- **Export and print:** Export documents to HTML or PDF. Print with a light-mode stylesheet.
+- **Outline panel:** Press `Ctrl+Shift+O` to list headings and jump to a section.
+- **Image paste:** Paste a clipboard image to save a PNG in an `assets/` folder and insert the Markdown link.
+- **Optional spell check:** Enable spell check automatically when the build finds KDE Frameworks 6 Sonnet.
 
 ---
 
-## Core Engineering Principles
+## 3. CodeReviewBrowser
 
-Both projects reflect a commitment to native desktop software design:
+A fast native file browser and code editor for code review.
 
-1. **Performance & Low Footprint:** Compiled C++20 binaries that launch instantly and consume minimal RAM.
-2. **Privacy First:** Data remains on your local disk. SQLite storage and OS-level secure credential storage are used without telemetry.
-3. **True Cross-Platform Parity:** Engineered to feel like a first-class citizen whether running on Windows 11, macOS, or desktop Linux.
+Use this application to read source files without a large IDE.
+It also packs selected text files into one `codetree.txt` file for review.
+
+- **Repository:** [mjselan/CodeReviewBrowser](https://github.com/mjselan/CodeReviewBrowser)
+- **Releases:** [Download installers](https://github.com/mjselan/CodeReviewBrowser/releases)
+- **License:** GPL-3.0
+- **Technology:** C++20, Qt 6 Widgets, CMake, Ninja
+- **Platforms:** Windows, macOS, Linux
+
+### Key Features
+
+- **Three-pane layout:** View a folder tree, a file list, and a file preview in resizable panes.
+- **Folder navigation:** Use Back, Forward, Up, an editable path bar, recent folders, and drag-and-drop.
+- **Read-only by default:** Open files in read-only mode to prevent accidental edits. Click once to unlock editing.
+- **Encoding preservation:** Keep the original text encoding, BOM, and line endings (`LF`, `CRLF`, `CR`, or `Mixed`) when you save.
+- **Syntax highlighting:** Color code in more than 15 languages with line numbers and zoom controls.
+- **Large-file safety:** Stop syntax highlighting for very large files and very long lines.
+- **Binary file safety:** Detect binary and unreadable files by content. Keep them visible, but exclude them from preview, edit, and export.
+- **Tri-state checkboxes:** Select folders or single text files. Ignore `.gitignore` matches and common build or version-control folders automatically.
+- **Background tasks:** Run folder scans, statistics, and exports outside the user interface thread.
+- **Selection panel:** Open the Selection Summary panel to remove, clear, save, or load JSON selection files and view totals.
+- **`codetree.txt` export:** Save or copy selected files in sorted path order with a Unicode tree and Markdown code blocks.
+- **Themes and refresh:** Switch between System, Light, and Dark themes. Refresh files automatically when external tools change them.
+
+---
+
+## 4. OpenCode-Qt
+
+A reusable Qt 6 and C++20 project template for new cross-platform applications.
+
+Copy this repository when you start a new Qt 6 desktop application.
+It includes build setup, packaging scripts, and OpenCode V2 configuration.
+
+- **Repository:** [mjselan/OpenCode-Qt](https://github.com/mjselan/OpenCode-Qt)
+- **Technology:** C++20, Qt 6, CMake, Python, GitHub Actions, OpenCode V2
+- **Target Platforms:** Windows, macOS, Linux
+
+### Key Features
+
+- **Starter files:** Includes minimal source and test files (`src/main.cpp` and `tests/test_app.cpp`) that you can replace.
+- **CMake setup:** Includes `CMakeLists.txt` and `CMakePresets.json` for debug and release builds.
+- **Placeholder system:** Replace seven placeholders (such as `<APP_NAME>` and `<APP_BINARY>`) in files and file names to configure a new project.
+- **Environment locator:** Run `tools/find_env.py --write-cmake` to find Qt, CMake, and Ninja automatically.
+- **Windows wrapper:** Use `tools\windows\devcmd.bat` to set up MSVC, Qt, and Ninja for commands.
+- **Installer scripts:** Includes cross-platform packaging scripts and folders under `Installer/`.
+- **Docs and skills:** Includes project conventions under `docs/` and platform skills under `.opencode/skills/`.
+- **OpenCode V2 config:** Includes `opencode.json`, `.clangd`, and `AGENTS.md` with setup instructions for `clangd`.
+
+**Note:** Automated CI builds fail on the unedited template because `<APP_NAME>` and `<APP_BINARY>` contain `<` and `>`. Use `[skip ci]` in commit messages on this template repository.
+
+---
+
+## Design Principles
+
+These projects follow three rules:
+
+- **Low resource use:** Compiled C++20 binaries start fast and use little memory.
+- **Privacy:** The applications do not include telemetry or user accounts. Data stays on your disk unless you connect Google Drive in Google AI Studio Viewer.
+- **Cross-platform support:** All projects target Windows, macOS, and Linux from one codebase.
